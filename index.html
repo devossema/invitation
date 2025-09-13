@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Andrey & Victoria — Invitation</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b0b0b;
+            --muted: #cfcfcf;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Welcome overlay */
+        .welcome-overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            background: #000;
+            opacity: 1;
+            transition: opacity .8s ease;
+        }
+
+        .welcome-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .welcome-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(32px, 8vw, 72px);
+            color: #fff;
+            text-align: center;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+            animation: fadeInOut 3s ease forwards;
+        }
+
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            70% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* Секции */
+        .section {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 30px 20px;
+        }
+
+        /* Hero */
+        .hero .hero-inner {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .hero .photo {
+            width: 100%;
+            height: 640px;
+            max-height: 82vh;
+            background: url('https://i.pinimg.com/736x/a5/c4/1a/a5c41a7ab2c89be9ee91d9bf82cdf2a9.jpg') center/cover no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero .photo::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 36%;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.0) 0%, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0.95) 100%);
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(30px, 7vw, 56px);
+            margin: 20px 0 10px;
+        }
+
+        .invitation {
+            font-family: 'Great Vibes', cursive;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.4;
+            margin-top: 8px;
+        }
+
+        .divider {
+            width: 36px;
+            height: 2px;
+            background: #8c8c8c;
+            margin: 18px auto 6px;
+        }
+
+        .date {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        /* Timeline */
+        .timeline {
+            background: #070707;
+        }
+
+        .timeline .card {
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .top-img {
+            width: 100%;
+            height: 240px;
+            background: url('https://i.pinimg.com/1200x/0e/6d/e6/0e6de611f6e1268336ba50ceabcef80a.jpg') center/cover no-repeat;
+            margin-bottom: 18px;
+        }
+
+        .timeline h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 36px;
+            margin: 8px 0 18px;
+        }
+
+        .events {
+            text-align: left;
+            color: var(--muted);
+        }
+
+        .event {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .event:before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            margin-right: 10px;
+            margin-top: 7px;
+        }
+
+        .time {
+            width: 62px;
+            font-weight: 600;
+            color: #fff;
+            font-size: 16px
+        }
+
+        .desc {
+            flex: 1;
+            color: var(--muted);
+            font-size: 15px
+        }
+
+        /* Location */
+        .place {
+            background: #020202;
+        }
+
+        .place .card {
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .place h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 36px;
+            margin: 8px 0 12px;
+        }
+
+        .venue {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .address {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .venue-photo {
+            width: 100%;
+            height: 360px;
+            background: url('https://i.pinimg.com/1200x/e6/2b/d4/e62bd49e253b111879367f331c1415ce.jpg') center/cover no-repeat;
+            margin: 12px 0;
+            border-radius: 2px;
+        }
+
+        .dress p {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .total-black {
+            margin-top: 8px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media(min-width:900px) {
+            .hero .hero-inner {
+                max-width: 700px
+            }
+
+            .hero .photo {
+                height: 88vh;
+                max-height: 980px
+            }
+
+            .timeline .card,
+            .place .card {
+                max-width: 700px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Welcome -->
+    <div id="welcome" class="welcome-overlay">
+        <div class="welcome-text">Добро Пожаловать!</div>
+    </div>
+
+    <!-- Основной сайт (изначально скрыт) -->
+    <div id="mainContent" style="display:none;">
+
+        <!-- HERO -->
+        <section class="section hero" id="hero">
+            <div class="hero-inner">
+                <div class="photo">
+                    <h1>Andrey<br>&amp; Victoria</h1>
+                    <div class="invitation">Invitation</div>
+                    <p class="subtitle">
+                        Дорогие родные и близкие!<br>
+                        Приглашаем вас стать частью нашего особенного дня, где стиль, огнённость и любовь сольются в
+                        единое целое.
+                    </p>
+                    <div class="divider"></div>
+                    <div class="date">13 сентября, 2024</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMING -->
+        <section class="section timeline" id="timing">
+            <div class="card">
+                <div class="top-img"></div>
+                <h2>Timing</h2>
+                <div class="events">
+                    <div class="event">
+                        <div class="time">16:00</div>
+                        <div class="desc">Сбор гостей</div>
+                    </div>
+                    <div class="event">
+                        <div class="time">17:00</div>
+                        <div class="desc">Торжественная церемония</div>
+                    </div>
+                    <div class="event">
+                        <div class="time">19:00</div>
+                        <div class="desc">Праздничный ужин</div>
+                    </div>
+                    <div class="event">
+                        <div class="time">20:30</div>
+                        <div class="desc">Развлекательная программа</div>
+                    </div>
+                    <div class="event">
+                        <div class="time">23:00</div>
+                        <div class="desc">Завершение</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOCATION -->
+        <section class="section place" id="place">
+            <div class="card">
+                <h2>Location</h2>
+                <div class="venue">The Loft Hall</div>
+                <div class="address">улица Ленинская Слобода, 26, стр. 15</div>
+                <div class="venue-photo"></div>
+
+                <div class="dress">
+                    <h2>Dress-code</h2>
+                    <p>Мы очень старались сделать праздник красивым и нам будет очень приятно, если вы поддержите
+                        цветовую гамму торжества!</p>
+                    <div class="divider" style="margin:14px auto;"></div>
+                    <div class="total-black">TOTAL BLACK</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const welcome = document.getElementById('welcome');
+        const mainContent = document.getElementById('mainContent');
+
+        // через 3 сек скрываем welcome и показываем контент
+        setTimeout(() => {
+            welcome.classList.add('hidden');
+            setTimeout(() => {
+                welcome.remove();
+                mainContent.style.display = 'block';
+            }, 800);
+        }, 3000);
+    </script>
+
+</body>
+
+</html>
